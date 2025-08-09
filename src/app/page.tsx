@@ -83,21 +83,8 @@ export default function Home() {
       priority,
     };
     
-    // Track the state mutation error
-    trackStateError(
-      'Direct state mutation detected in addTask - tasks array modified directly',
-      'Home',
-      { 
-        taskId: newTask.id, 
-        title: newTask.title, 
-        currentTasksLength: tasks.length,
-        mutationType: 'array.push'
-      }
-    );
-    
-    // Intentional error: Direct state mutation
-    tasks.push(newTask);
-    setTasks(tasks);
+    // Fixed: Use immutable state update instead of direct mutation
+    setTasks([...tasks, newTask]);
   };
 
   const toggleTask = (id: number) => {
